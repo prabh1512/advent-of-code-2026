@@ -85,7 +85,8 @@ void solve(){
                 dist[u]=dist[ff]+1;
                 if (!ss[dist[u]]){
                     ss[dist[u]]=true;
-                    dd[u]={dd[ff].first+1, dd[ff].second};
+                    if (dist[u] < n) dd[u]={dd[ff].first+1, dd[ff].second};
+                    else dd[u]={dd[ff].first, dd[ff].second+1};
                 }
                 else dd[u]={dd[ff].first,dd[ff].second+1};
                 q.push(u);
