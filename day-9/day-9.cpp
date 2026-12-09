@@ -280,8 +280,7 @@ void solve(){
     int total = 0;
     for (int i = 0; i < n; i ++) for (int j = 0; j < m; j ++) if (v[i][j] != '#') total++;
 
-    // length of a closed loop through region i's cells, or 0 if there isn't one
-    auto loopLen = [&](int i) -> int {
+    auto tomandjerrypyjama = [&](int i) -> int {
         set<pair<int,int>> done;
         for (auto [sx, sy] : cc[i]){
             if (done.count({sx, sy})) continue;
@@ -309,7 +308,7 @@ void solve(){
         if (r == R){ found = true; return; }
         for (auto &ww : good[r]){
             for (int k = 0; k < (int)cc[r].size(); k ++) v[cc[r][k].first][cc[r][k].second] = ww[k];
-            int L = loopLen(r);
+            int L = tomandjerrypyjama(r);
             if (L == 0 || (r == R-1 && L == total)) rec(r+1, rec);
             if (found) return;
             for (auto [x, y] : cc[r]) v[x][y] = '.';
